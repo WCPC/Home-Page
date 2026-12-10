@@ -144,22 +144,22 @@ $S_N$<br />
 N, M = map(int, input().split())
 S = [input() for _ in range(N)]
 
-row = [0] * N
-column = [0] * M
+row = [0] _ N
+column = [0] _ M
 for i in range(N):
-  for j in range(M):
-    if S[i][j] == 'o':
-      row[i] += 1
-      column[j] += 1
-
-for i in range(N):
-  if row[i] == 0:
-    print(f"Faucet {i + 1}")
 for j in range(M):
-  if column[j] == 0:
-    print(f"Drain {j + 1}")
+if S[i][j] == 'o':
+row[i] += 1
+column[j] += 1
 
-```
+for i in range(N):
+if row[i] == 0:
+print(f"Faucet {i + 1}")
+for j in range(M):
+if column[j] == 0:
+print(f"Drain {j + 1}")
+
+````
 </div>
 </details>
 
@@ -232,7 +232,7 @@ for i in range(N):
   ans1[i] = min(ans1[i], ans2[N - 1 - i])
 
 print(*ans1)
-```
+````
 
 </div>
 </details>
