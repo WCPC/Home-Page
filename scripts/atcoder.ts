@@ -1,3 +1,5 @@
+import { getMemberSubmissionsFromClist } from "./clist";
+
 export type WcpcMember = {
   atcoderId: string;
   displayName?: string;
@@ -378,13 +380,17 @@ async function fetchMemberSubmissions(
 async function fetchAllMemberSubmissions(
   members: WcpcMember[],
   contestStart: number,
+  contestId: string
 ): Promise<Map<string, AtCoderSubmission[]>> {
   const result = new Map<string, AtCoderSubmission[]>();
   showProgress("提出", 0, members.length, "開始");
 
+  let submissionCount = 0;
   for (let i = 0; i < members.length; i += 1) {
     const member = members[i];
-    result.set(member.atcoderId, await fetchMemberSubmissions(member, contestStart));
+    const memberSubmission = await fetchMemberSubmissions(member, contestStart);
+    result.set(member.atcoderId, memberSubmission);
+    submissionCount += memberSubmission.length;
     showProgress(
       "提出",
       i + 1,
@@ -392,6 +398,11 @@ async function fetchAllMemberSubmissions(
       member.displayName ?? member.atcoderId,
     );
     if (i + 1 < members.length) await sleep(API_INTERVAL_MS);
+  }
+  if (submissionCount === 0) {
+    (await getMemberSubmissionsFromClist(members, contestId)).forEach((value, key) => {
+      result.set(key, value);
+    });
   }
   return result;
 }
@@ -441,7 +452,7 @@ export async function fetchContestAutoData(
   if (problems.length === 0) throw new Error(`問題一覧が見つかりません: ${contest.id}`);
 
   await sleep(API_INTERVAL_MS);
-  const submissionsByUser = await fetchAllMemberSubmissions(members, contest.start_epoch_second);
+  const submissionsByUser = await fetchAllMemberSubmissions(members, contest.start_epoch_second, contestId);
   const contestEnd = contest.start_epoch_second + contest.duration_second;
 
   console.log("[集計] 最速解答者とペナルティを計算しています...");
