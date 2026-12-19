@@ -1,0 +1,221 @@
+---
+title: "ABC488参加記"
+date: 2026-12-12
+draft: false
+author: "CrystalShards"
+tags: ["AtCoder"]
+description: "AtCoderに参加した所感など"
+---
+
+[前回の参加記(ABC487)](/activities/abc487-log)
+
+## はじめに
+はじめまして, CrystalShardsです.<br />
+4月からC++を学び始めました. かけだし灰色コーダーです.<br />
+当面はC問題までを目標に記事を書いていきます.
+<br />
+結果としてはBのみ提出の1完でした.<br />
+聞くところによると半年で茶色へ行くのが標準的らしいですね. 成績を見るに先は長そうです.
+
+## 結果サマリ
+
+- [ABC488](https://atcoder.jp/contests/abc488)
+- WCPC参加人数: **7人**
+- 各問題の最速解答者（実AC時刻）:
+
+| 問題 | 参加者名     | タイム | 言語                 |
+| :--- | :---------- | :----- | :------------------ |
+| A    | ShoboiNamae | 1:19   | C++23 (GCC 15.2.0)  |
+| B    | ShoboiNamae | 2:35   | C++23 (GCC 15.2.0)  |
+| C    | ShoboiNamae | 9:03   | C++23 (GCC 15.2.0)  |
+| D    | ShoboiNamae | 22:50  | C++23 (GCC 15.2.0)  |
+| E    | -           | -      | -                   |
+| F    | -           | -      | -                   |
+| G    | -           | -      | -                   |
+
+## 今週の出題
+
+### ABC488-A
+
+[問題ページ](https://atcoder.jp/contests/abc488/tasks/abc488_a)
+
+<details>
+
+<summary>問題文を表示</summary>
+
+<div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+
+**問題文**
+
+英大文字からなる長さ $2$ の文字列 $S, T, U$ が与えられます。
+
+$S$ から $1$ 文字、$T$ から $1$ 文字選び、この順に連結することで $U$ を作ることができるか判定してください。
+
+**制約**
+
+- $S, T, U$ は英大文字からなる長さ $2$ の文字列
+
+**入力**
+
+入力は以下の形式で標準入力から与えられる。
+
+$S$<br />
+$T$<br />
+$U$<br />
+
+**出力**
+
+$S$ から $1$ 文字、$T$ から $1$ 文字選び、この順に連結することで $U$ を作ることができる場合は `Yes` を、作ることができない場合は `No` を出力せよ。
+
+</div>
+
+</details>
+4通りの文字列をすべて試せばよいでしょう. Pythonでは以下の書き方ができます.
+```python
+S = input()
+T = input()
+U = input()
+ans = False
+
+for s in S:
+    for t in T:
+        if s + t == U:
+            ans = True
+print("Yes" if ans else "No")
+```
+C++ のstringは, 加算演算子によるchar同士の連結で表すことができません.
+char同士の加算は文字コードの和です. charを連結させる方法でつまづいて解けませんでした.
+<br />
+containsメンバ関数を用いることで問題文の通りに処理させられます, 
+``` cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main(){
+    string S, T, U; cin >> S >> T >> U;
+    cout << ((S.contains(U[0])) && (T.contains(U[1])) ? "Yes" : "No");
+}
+```
+
+### ABC488-B
+
+[問題ページ](https://atcoder.jp/contests/abc488/tasks/abc488_b)
+
+<details>
+
+<summary>問題文を表示</summary>
+
+<div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+
+**問題文**
+
+英小文字からなる文字列 $S$ が与えられます。
+以下の条件を満たす文字列 $T$ を一つ出力してください。
+
+- $T$ は英小文字からなる。
+- $S$ に $1$ 回以上現れる文字は $T$ にちょうど $1$ 回現れる。
+- $S$ に現れない文字は $T$ にも現れない。
+
+**制約**
+
+- $S$ は英小文字からなる長さ $1$ 以上 $100$ 以下の文字列
+
+**入力**
+
+入力は以下の形式で標準入力から与えられる。
+
+$S$<br />
+
+**出力**
+
+問題文中の条件を満たす $T$ を一行に出力せよ。
+
+条件を満たす $T$ が複数存在する場合、どれを出力しても正答となる。
+
+</div>
+
+</details>
+この問題の要件は, 文字列Sの構成要素の種類を順番を問わずに出力することだと読み換えられます.
+種類といえばset型です. 文字列Sを走査して種類を記憶してしまえばよいでしょう.
+``` cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+  string S; cin >> S;
+  set<char> scanned;
+  for(auto s : S) scanned.insert(s);
+  
+  for(auto c : scanned) cout << c;
+  cout << endl;
+}
+```
+公式解説の解法1ではset型を使わず, bool型ですべてのアルファベットに対するフラグ管理の配列を作っています.
+
+### ABC488-C
+
+[問題ページ](https://atcoder.jp/contests/abc488/tasks/abc488_c)
+
+<details>
+
+<summary>問題文を表示</summary>
+
+<div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px; border: 1px solid #ddd;">
+
+**問題文**
+
+正整数 $N$ と `0` および `1` からなる長さ $N$ の文字列 $S$ が与えられます。ここで、$S$ には `1` が $1$ つ以上含まれることが保証されます。
+
+あなたは、以下の操作を繰り返し（$0$ 回でも良い）行うことができます。
+
+- $1 \le i < j \le N$ を満たす整数 $i,j$ を選び、$S$ の $i$ 文字目と $j$ 文字目を入れ替える。
+
+すべての `1` がひとかたまりになった状態にするために必要な操作回数の最小値を求めてください。
+
+なお、すべての `1` がひとかたまりになっているとは、ある整数 $l, r$ $(1 \le l \le r \le N)$ が存在し、$S$ の $i$ 文字目は $l \le i \le r$ ならば `1`、そうでないならば `0` であることをいいます。
+
+**制約**
+
+- $2 \le N \le 5\times 10^5$
+- $N$ は整数
+- $S$ は `0` および `1` からなる長さ $N$ の文字列
+- $S$ には `1` が $1$ つ以上含まれる
+
+**入力**
+
+入力は以下の形式で標準入力から与えられる。
+
+$N$<br />
+$S$<br />
+
+**出力**
+
+答えを出力せよ。
+
+</div>
+
+</details>
+会心的な解法がコンテスト中に思いつきませんでした.
+注目するのは, ひとかたまりになった1には左端と右端が存在し, その大きさは文字列Sに含まれる1の個数と常に等しいという点です.
+ここから, 左端をある位置に固定した場合に0を1に何回交換する必要があるか見ることが要件であると分かります.
+私は以下の手順で考えました.
+```c
+入力を受け取る
+文字列Sに含まれる1の個数を記憶する
+文字列Sの各添え字i番目ごとに, i番目を左端としたときの0の個数を記憶する
+記憶した0の個数における最小値を導き出す
+最小値を出力する
+```
+[実際のコードはこちら](https://atcoder.jp/contests/abc488/submissions/81502981)
+
+### ABC488-D, E, F, G
+
+今回の記事では割愛します.
+
+## 最後に
+A問題を解けなかったことが屈辱です. 言語を切り替える選択や, 処理の方法を考え直す柔軟さが不足していました.
+次回はpythonでもいいからとにかく解くということを意識したいと思います.
+
+ささやかな安穏をあなたへ
+
+CrystalShards
